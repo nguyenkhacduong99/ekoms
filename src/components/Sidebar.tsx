@@ -12,7 +12,7 @@ export function Sidebar({ collapsed, onToggle, onSearch }: { collapsed: boolean;
     <aside className={cx('sidebar', collapsed && 'is-collapsed')} aria-label="Thanh bên">
       <div className="sidebar-top">
         <div className="brand" aria-label="Ekoms">
-          <img src="/icons/icon.svg" alt="" width={32} height={32} />
+          <img src={`${import.meta.env.BASE_URL}icons/icon.svg`} alt="" width={32} height={32} />
           <span className="brand-name">Ekoms</span>
         </div>
         <button className="icon-btn pressable" onClick={onToggle} aria-label={collapsed ? 'Mở rộng thanh bên' : 'Thu gọn thanh bên'} aria-expanded={!collapsed}>
