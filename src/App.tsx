@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect } from 'react';
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, MemoryRouter, Route, Routes } from 'react-router-dom';
 import { AppShell } from './components/AppShell';
 import { QuickCaptureProvider } from './components/QuickCaptureSheet';
 import { ToastProvider } from './components/Toast';
@@ -18,10 +18,13 @@ const Fallback = () => (
   <div className="page" aria-busy="true"><SkeletonCard lines={2} /><SkeletonCard lines={4} /></div>
 );
 
+// Embedded previews (sandboxed frames without path routing) keep routes in memory.
+const Router = import.meta.env.VITE_ROUTER === 'memory' ? MemoryRouter : BrowserRouter;
+
 export default function App() {
   useEffect(() => { hydrate(); }, []);
   return (
-    <BrowserRouter>
+    <Router>
       <ToastProvider>
         <QuickCaptureProvider>
           <Routes>
@@ -37,6 +40,6 @@ export default function App() {
           </Routes>
         </QuickCaptureProvider>
       </ToastProvider>
-    </BrowserRouter>
+    </Router>
   );
 }
